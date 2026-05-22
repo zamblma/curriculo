@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carlos Maximus Zambl — Currículo</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F5F2EC;
+    --ink: #1A1612;
+    --accent: #2B4FBF;
+    --accent2: #BF4F2B;
+    --muted: #7A7570;
+    --rule: #C8C2B8;
+    --card: #EEEAE2;
+    --timeline: #D8D2C8;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { hyphens: auto; -webkit-hyphens: auto; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* LAYOUT */
+  .page {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 60px 40px 80px;
+  }
+
+  /* NAV ANCHORS */
+  .nav-anchors {
+    display: none;
+  }
+
+  /* HEADER */
+  header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 40px;
+    padding-bottom: 0;
+    margin-bottom: 48px;
+    animation: fadeUp 0.7s ease both;
+  }
+
+  .header-divider {
+    height: 3px;
+    background: linear-gradient(90deg, var(--ink) 60%, var(--accent) 100%);
+    margin-bottom: 48px;
+    animation: expandWidth 0.9s ease both;
+  }
+
+  @keyframes expandWidth {
+    from { transform: scaleX(0); transform-origin: left; }
+    to   { transform: scaleX(1); transform-origin: left; }
+  }
+
+  .name {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .name em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .role-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .role-tag::before {
+    content: '';
+    display: inline-block;
+    width: 20px;
+    height: 2px;
+    background: var(--accent2);
+  }
+
+  .contact-block {
+    text-align: right;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    line-height: 2.1;
+    color: var(--muted);
+  }
+
+  .contact-block a {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s;
+  }
+
+  .contact-block a:hover { border-color: var(--accent); }
+
+  /* MAIN GRID */
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: 0 56px;
+  }
+
+  /* SECTION */
+  section {
+    margin-bottom: 44px;
+    animation: fadeUp 0.7s ease both;
+  }
+
+  section:nth-child(2) { animation-delay: 0.1s; }
+  section:nth-child(3) { animation-delay: 0.15s; }
+  section:nth-child(4) { animation-delay: 0.2s; }
+  section:nth-child(5) { animation-delay: 0.25s; }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--rule), transparent);
+  }
+
+  /* PERFIL */
+  .perfil p {
+    font-size: 0.97rem;
+    line-height: 1.75;
+    color: var(--ink);
+    max-width: 580px;
+    text-align: justify;
+    hyphens: auto;
+  }
+
+  /* KEYWORD HIGHLIGHT */
+  .kw {
+    background: color-mix(in srgb, var(--accent) 10%, transparent);
+    color: var(--accent);
+    border-radius: 3px;
+    padding: 0 3px;
+    font-weight: 500;
+    font-size: 0.85em;
+  }
+
+  /* EXPERIÊNCIA — TIMELINE */
+  .jobs {
+    position: relative;
+    padding-left: 20px;
+  }
+
+  .jobs::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--accent), var(--timeline));
+    border-radius: 2px;
+  }
+
+  .job {
+    padding: 0 0 32px 24px;
+    position: relative;
+  }
+
+  .job:last-child { padding-bottom: 0; }
+
+  .job::before {
+    content: '';
+    position: absolute;
+    left: -5px;
+    top: 6px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--accent);
+    transition: background 0.2s;
+  }
+
+  .job:hover::before {
+    background: var(--accent);
+  }
+
+  .job-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 4px;
+  }
+
+  .job-company {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.15rem;
+    color: var(--ink);
+  }
+
+  .job-period {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    white-space: nowrap;
+    background: var(--card);
+    padding: 2px 8px;
+    border-radius: 20px;
+  }
+
+  .job-role {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+    margin-bottom: 12px;
+  }
+
+  .job ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .job ul li {
+    font-size: 0.88rem;
+    line-height: 1.65;
+    color: #3A3632;
+    padding-left: 16px;
+    position: relative;
+    margin-bottom: 5px;
+    text-align: justify;
+    hyphens: auto;
+    transition: color 0.2s;
+  }
+
+  .job:hover ul li { color: var(--ink); }
+
+  .job ul li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--accent2);
+    font-size: 0.75rem;
+    top: 2px;
+  }
+
+  /* SIDEBAR */
+  .sidebar section { margin-bottom: 36px; }
+
+  /* QUALIFICAÇÕES */
+  .skill-group { margin-bottom: 20px; }
+
+  .skill-group-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent2);
+    margin-bottom: 8px;
+  }
+
+  .skill-group ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .skill-group ul li {
+    font-size: 0.82rem;
+    line-height: 1.7;
+    color: var(--ink);
+    padding-left: 12px;
+    position: relative;
+  }
+
+  .skill-group ul li::before {
+    content: '·';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  /* FORMAÇÃO */
+  .edu-item { margin-bottom: 18px; }
+
+  .edu-course {
+    font-family: 'DM Serif Display', serif;
+    font-size: 0.95rem;
+    line-height: 1.3;
+    color: var(--ink);
+    margin-bottom: 3px;
+  }
+
+  .edu-school {
+    font-size: 0.75rem;
+    color: var(--muted);
+    line-height: 1.4;
+    margin-bottom: 2px;
+  }
+
+  .edu-period {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--accent);
+  }
+
+  /* CURSOS */
+  .courses-list { list-style: none; padding: 0; }
+
+  .courses-list li {
+    font-size: 0.78rem;
+    line-height: 1.6;
+    color: var(--ink);
+    padding: 6px 0;
+    border-bottom: 1px solid var(--rule);
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+    text-align: justify;
+    hyphens: auto;
+    transition: color 0.2s;
+  }
+
+  .courses-list li:hover { color: var(--accent); }
+  .courses-list li:last-child { border-bottom: none; }
+
+  .courses-list li::before {
+    content: '↗';
+    color: var(--accent2);
+    font-size: 0.65rem;
+    flex-shrink: 0;
+    transition: transform 0.2s;
+  }
+
+  .courses-list li:hover::before { transform: translate(2px, -2px); }
+
+  /* IDIOMA */
+  .lang-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .lang-name { font-size: 0.85rem; font-weight: 500; }
+
+  .lang-level {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+  }
+
+  /* FOOTER */
+  footer {
+    margin-top: 60px;
+    padding-top: 20px;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    animation: fadeUp 0.7s 0.4s ease both;
+  }
+
+  footer span {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* PRINT */
+  @media print {
+    body { background: white; }
+    .page { padding: 16px 24px; }
+    section, header { animation: none; }
+    .header-divider { animation: none; }
+    .nav-anchors { display: none !important; }
+    .job::before { border-color: #555; }
+    .jobs::before { background: #ccc; }
+    .job-period { background: none; padding: 0; }
+    footer { margin-top: 24px; }
+  }
+
+  /* MOBILE */
+  @media (max-width: 680px) {
+    .page { padding: 28px 18px 56px; }
+
+    .nav-anchors {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+      animation: fadeUp 0.5s ease both;
+    }
+
+    .nav-anchors a {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 4px 10px;
+      border: 1px solid var(--rule);
+      border-radius: 20px;
+      transition: all 0.2s;
+    }
+
+    .nav-anchors a:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    header {
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .name { font-size: 2.4rem; }
+
+    .contact-block {
+      text-align: left;
+      font-size: 0.78rem;
+      line-height: 1.9;
+      background: var(--card);
+      padding: 14px 16px;
+      border-radius: 8px;
+    }
+
+    .grid { grid-template-columns: 1fr; gap: 0; }
+
+    .jobs { padding-left: 16px; }
+
+    .job-header { flex-direction: column; gap: 4px; }
+    .job-period { align-self: flex-start; }
+    .job ul li { font-size: 0.85rem; }
+
+    .section-label { font-size: 0.68rem; margin-bottom: 16px; }
+    .perfil p { font-size: 0.92rem; }
+    section { margin-bottom: 32px; }
+
+    .sidebar {
+      border-top: 2px solid var(--ink);
+      padding-top: 32px;
+      margin-top: 8px;
+    }
+
+    .skill-group ul li,
+    .courses-list li { font-size: 0.85rem; }
+
+    footer {
+      flex-direction: column;
+      gap: 6px;
+      text-align: center;
+      margin-top: 40px;
+    }
+  }
+
+  /* TABLET */
+  @media (min-width: 681px) and (max-width: 860px) {
+    .page { padding: 48px 32px 64px; }
+    .grid { grid-template-columns: 1fr 220px; gap: 0 36px; }
+    .name { font-size: 3rem; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- NAV MOBILE -->
+  <nav class="nav-anchors" aria-label="Navegação rápida">
+    <a href="#perfil">Perfil</a>
+    <a href="#experiencia">Experiência</a>
+    <a href="#formacao">Formação</a>
+    <a href="#qualificacoes">Qualificações</a>
+    <a href="#cursos">Cursos</a>
+  </nav>
+
+  <!-- HEADER -->
+  <header>
+    <div>
+      <h1 class="name">Carlos <em>Maximus</em> Zambl</h1>
+      <p class="role-tag">Suporte Técnico &amp; Hardware</p>
+    </div>
+    <div class="contact-block">
+      <div><a href="mailto:zamblma@hotmail.com">zamblma@hotmail.com</a></div>
+      <div><a href="tel:11992643683">(11) 99264-3683</a></div>
+      <div>São Paulo, SP</div>
+      <div><a href="https://linkedin.com/in/carlos-zambl-b311901a4" target="_blank">linkedin.com/in/carlos-zambl</a></div>
+    </div>
+  </header>
+  <div class="header-divider"></div>
+
+  <!-- PERFIL -->
+  <section class="perfil" id="perfil" style="animation-delay:0.05s">
+    <p class="section-label">Perfil</p>
+    <p>Formado em Ciência da Computação, possui experiência em <span class="kw">suporte técnico N1/N2</span>, manutenção de <span class="kw">hardware</span>, instalação e configuração de sistemas operacionais <span class="kw">Windows</span> e <span class="kw">Linux</span>. Tem vivência prática com diagnóstico e resolução de falhas em equipamentos, redes e periféricos, além de atendimento direto ao usuário final. É proativo, comunicativo e orientado à resolução rápida de problemas.</p>
+  </section>
+
+  <div class="grid">
+    <!-- COLUNA PRINCIPAL -->
+    <div class="main">
+
+      <!-- EXPERIÊNCIA -->
+      <section id="experiencia">
+        <p class="section-label">Experiência</p>
+        <div class="jobs">
+
+          <div class="job">
+            <div class="job-header">
+              <span class="job-company">Zambl Assessoria e Consultoria</span>
+              <span class="job-period">04/2020 — 12/2020</span>
+            </div>
+            <p class="job-role">Estagiário · Suporte de T.I. | Help Desk N1/N2</p>
+            <ul>
+              <li>Prestou suporte técnico <span class="kw">N1</span> e <span class="kw">N2</span> a usuários, realizando diagnóstico e resolução de problemas de hardware e software.</li>
+              <li>Executou manutenção preventiva e corretiva em computadores, notebooks e periféricos.</li>
+              <li>Realizou instalação, configuração e atualização de sistemas operacionais <span class="kw">Windows</span> e <span class="kw">Linux</span> (Debian).</li>
+              <li>Auxiliou na configuração e monitoramento de redes locais (<span class="kw">LAN</span>), incluindo roteadores e switches.</li>
+              <li>Utilizou ferramentas de monitoramento de redes como <span class="kw">Zabbix</span> para acompanhamento da infraestrutura.</li>
+              <li>Registrou e acompanhou chamados técnicos, garantindo <span class="kw">SLA</span> e satisfação do usuário final.</li>
+            </ul>
+          </div>
+
+          <div class="job">
+            <div class="job-header">
+              <span class="job-company">Marron Hortifruti</span>
+              <span class="job-period">09/2024 — 12/2025</span>
+            </div>
+            <p class="job-role">Auxiliar de Vendas</p>
+            <ul>
+              <li>Realizou atendimento direto ao cliente, desenvolvendo habilidades de comunicação e resolução de conflitos.</li>
+              <li>Operou sistemas de frente de caixa e ferramentas do <span class="kw">Pacote Office</span> para controle de estoque.</li>
+              <li>Desenvolveu perfil orientado ao cliente e trabalho em equipe em ambiente de alta demanda.</li>
+            </ul>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ATIVIDADES -->
+      <section>
+        <p class="section-label">Atividades Complementares</p>
+        <div class="jobs">
+          <div class="job">
+            <ul>
+              <li>Participou da <span class="kw">Drummond IT Experience Week</span>, evento voltado a tendências e práticas em tecnologia da informação.</li>
+              <li>Atuou como expositor na <span class="kw">EXPROJ-UniDrummond</span>, apresentando projeto sobre uso da Inteligência Artificial e impacto na experiência do usuário.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+      <!-- FORMAÇÃO -->
+      <section id="formacao">
+        <p class="section-label">Formação</p>
+        <div class="edu-item">
+          <p class="edu-course">Ciência da Computação</p>
+          <p class="edu-school">Centro Universitário Carlos Drummond de Andrade</p>
+          <p class="edu-period">2020 — 2023 · Concluído</p>
+        </div>
+        <div class="edu-item">
+          <p class="edu-course">Marketing</p>
+          <p class="edu-school">Centro Universitário Carlos Drummond de Andrade</p>
+          <p class="edu-period">2024 — 2025 · Concluído</p>
+        </div>
+      </section>
+
+      <!-- QUALIFICAÇÕES -->
+      <section id="qualificacoes">
+        <p class="section-label">Qualificações</p>
+
+        <div class="skill-group">
+          <p class="skill-group-title">Hardware</p>
+          <ul>
+            <li>Montagem e manutenção de PCs e notebooks</li>
+            <li>HD, SSD, RAM, periféricos</li>
+            <li>Cabeamento estruturado LAN/WAN</li>
+          </ul>
+        </div>
+
+        <div class="skill-group">
+          <p class="skill-group-title">Sistemas & Software</p>
+          <ul>
+            <li>Windows 7 / 10 / 11</li>
+            <li>Linux (Debian)</li>
+            <li>Active Directory (básico)</li>
+            <li>Pacote Office</li>
+          </ul>
+        </div>
+
+        <div class="skill-group">
+          <p class="skill-group-title">Redes & Segurança</p>
+          <ul>
+            <li>TCP/IP, DNS, DHCP</li>
+            <li>Roteadores e switches</li>
+            <li>Zabbix (monitoramento)</li>
+            <li>Criptografia e segurança digital</li>
+          </ul>
+        </div>
+
+        <div class="skill-group">
+          <p class="skill-group-title">Idiomas</p>
+          <div class="lang-item">
+            <span class="lang-name">Inglês</span>
+            <span class="lang-level">Avançado</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- CURSOS -->
+      <section id="cursos">
+        <p class="section-label">Cursos</p>
+        <ul class="courses-list">
+          <li>Manutenção de Computadores — Governo Federal</li>
+          <li>Fundamentos de TI: Hardware e Software — Fundação Bradesco</li>
+          <li>Montagem e Manutenção de Computadores — Gyn Cursos</li>
+          <li>Redes de Computadores — Gyn Cursos</li>
+          <li>Criptografia e Segurança da Informação — Gyn Cursos</li>
+          <li>Workshop: Debian Linux &amp; Zabbix — UniDrummond</li>
+        </ul>
+      </section>
+
+    </div>
+  </div>
+
+  <footer>
+    <span>Carlos Maximus Zambl · São Paulo, SP</span>
+    <span>Suporte Técnico &amp; Hardware · 2025</span>
+  </footer>
+
+</div>
+</body>
+</html>
